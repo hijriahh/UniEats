@@ -173,6 +173,7 @@ class _AiChatbotPageState extends State<AiChatbotPage> {
       reply = await getCategoryRecommendation("Beverages");
     }
     // FOOD
+    // SIMULATED CR-01: Validate food related user input
     else if (msg.contains("food") ||
         msg.contains("breakfast") ||
         msg.contains("lunch")) {
