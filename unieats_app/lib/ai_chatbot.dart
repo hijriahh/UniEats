@@ -38,8 +38,16 @@ class _AiChatbotPageState extends State<AiChatbotPage> {
     String targetCategory, {
     bool getMore = false,
   }) async {
-    final snapshot = await vendorsRef.get();
-    if (!snapshot.exists) {
+    // SIMULATED CR-01: Validate Firebase menu data
+    DataSnapshot snapshot;
+
+    try {
+      snapshot = await vendorsRef.get();
+    } catch (e) {
+      return "Sorry, I couldn't access the menu right now 😅";
+    }
+
+    if (!snapshot.exists || snapshot.value is! Map) {
       return "Sorry, I couldn't access the menu right now 😅";
     }
 
@@ -92,8 +100,16 @@ class _AiChatbotPageState extends State<AiChatbotPage> {
     String targetCategory, {
     bool getMore = false,
   }) async {
-    final snapshot = await vendorsRef.get();
-    if (!snapshot.exists) {
+    // SIMULATED CR-01: Validate Firebase menu data
+    DataSnapshot snapshot;
+
+    try {
+      snapshot = await vendorsRef.get();
+    } catch (e) {
+      return "Sorry, I couldn't access the menu right now 😅";
+    }
+
+    if (!snapshot.exists || snapshot.value is! Map) {
       return "Sorry, I couldn't access the menu right now 😅";
     }
 
