@@ -38,8 +38,16 @@ class _AiChatbotPageState extends State<AiChatbotPage> {
     String targetCategory, {
     bool getMore = false,
   }) async {
-    final snapshot = await vendorsRef.get();
-    if (!snapshot.exists) {
+    // SIMULATED CR-01: Validate Firebase menu data
+    DataSnapshot snapshot;
+
+    try {
+      snapshot = await vendorsRef.get();
+    } catch (e) {
+      return "Sorry, I couldn't access the menu right now 😅";
+    }
+
+    if (!snapshot.exists || snapshot.value is! Map) {
       return "Sorry, I couldn't access the menu right now 😅";
     }
 
@@ -92,8 +100,16 @@ class _AiChatbotPageState extends State<AiChatbotPage> {
     String targetCategory, {
     bool getMore = false,
   }) async {
-    final snapshot = await vendorsRef.get();
-    if (!snapshot.exists) {
+    // SIMULATED CR-01: Validate Firebase menu data
+    DataSnapshot snapshot;
+
+    try {
+      snapshot = await vendorsRef.get();
+    } catch (e) {
+      return "Sorry, I couldn't access the menu right now 😅";
+    }
+
+    if (!snapshot.exists || snapshot.value is! Map) {
       return "Sorry, I couldn't access the menu right now 😅";
     }
 
@@ -173,7 +189,10 @@ class _AiChatbotPageState extends State<AiChatbotPage> {
       reply = await getCategoryRecommendation("Beverages");
     }
     // FOOD
-    else {
+    // SIMULATED CR-01: Validate food related user input
+    else if (msg.contains("food") ||
+        msg.contains("breakfast") ||
+        msg.contains("lunch")) {
       alreadyRecommended.clear();
       reply = await getCategoryRecommendation("Breakfast & Lunch");
     }
@@ -195,7 +214,11 @@ class _AiChatbotPageState extends State<AiChatbotPage> {
         elevation: 0,
         title: const Text(
           "Ask Yuni",
-          style: TextStyle(color: Colors.brown, fontWeight: FontWeight.bold, fontSize: 21),
+          style: TextStyle(
+            color: Colors.brown,
+            fontWeight: FontWeight.bold,
+            fontSize: 21,
+          ),
         ),
         centerTitle: true,
         iconTheme: const IconThemeData(color: Colors.brown),
