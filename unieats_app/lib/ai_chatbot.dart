@@ -173,7 +173,9 @@ class _AiChatbotPageState extends State<AiChatbotPage> {
       reply = await getCategoryRecommendation("Beverages");
     }
     // FOOD
-    else {
+    else if (msg.contains("food") ||
+        msg.contains("breakfast") ||
+        msg.contains("lunch")) {
       alreadyRecommended.clear();
       reply = await getCategoryRecommendation("Breakfast & Lunch");
     }
@@ -195,7 +197,11 @@ class _AiChatbotPageState extends State<AiChatbotPage> {
         elevation: 0,
         title: const Text(
           "Ask Yuni",
-          style: TextStyle(color: Colors.brown, fontWeight: FontWeight.bold, fontSize: 21),
+          style: TextStyle(
+            color: Colors.brown,
+            fontWeight: FontWeight.bold,
+            fontSize: 21,
+          ),
         ),
         centerTitle: true,
         iconTheme: const IconThemeData(color: Colors.brown),
