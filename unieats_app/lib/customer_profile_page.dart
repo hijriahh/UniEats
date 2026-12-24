@@ -193,6 +193,23 @@ class _ProfilePageState extends State<ProfilePage> {
                           );
                         },
                       ),
+
+                      /*
+                      SIMULATED CR-03: Customer Helpdesk entry
+                      _buildActionTile(
+                        icon: Icons.support_agent,
+                        label: "Customer Helpdesk",
+                        onTap: () {
+                          ScaffoldMessenger.of(context).showSnackBar(
+                            const SnackBar(
+                              content: Text(
+                                "Customer Helpdesk is under development.",
+                              ),
+                            ),
+                          );
+                        },
+                      ),
+                      */
           
                       _buildActionTile(
                         icon: Icons.logout,
