@@ -18,6 +18,9 @@ class PaymentPage extends StatefulWidget {
 class _PaymentPageState extends State<PaymentPage> {
   String selectedMethod = '';
 
+// SIMULATED CR-02: DuitNow QR payment method placeholder (no live gateway/settlement).
+  // enum SimulatedPaymentMethod { cash, card, duitnowQrSimulated }
+
   Future<void> _createOrder() async {
     final user = FirebaseAuth.instance.currentUser;
     if (user == null) return;
