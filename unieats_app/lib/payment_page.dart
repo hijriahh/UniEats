@@ -18,14 +18,12 @@ class PaymentPage extends StatefulWidget {
 class _PaymentPageState extends State<PaymentPage> {
   String selectedMethod = '';
 
-  /* SIMULATED CR-04: Duplicate Payment Submission Prevention
-class _PaymentPageState extends State<PaymentPage> {
-  String selectedMethod = '';
-  bool isSubmitting = false;
-  
-false = Customer can click confirm paymment.
-true = Customer cannot click the button during the order is being processed.
-   */
+  // SIMULATED CR-02: DuitNow QR payment method placeholder.
+  // No live payment gateway or settlement is implemented.
+
+  // SIMULATED CR-04: Duplicate Payment Submission Prevention.
+  // The duplicate submission prevention simulation is documented
+  // in the relevant code section below.
 
   Future<void> _createOrder() async {
     final user = FirebaseAuth.instance.currentUser;
