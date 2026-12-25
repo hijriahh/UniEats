@@ -18,8 +18,12 @@ class PaymentPage extends StatefulWidget {
 class _PaymentPageState extends State<PaymentPage> {
   String selectedMethod = '';
 
-// SIMULATED CR-02: DuitNow QR payment method placeholder (no live gateway/settlement).
-  // enum SimulatedPaymentMethod { cash, card, duitnowQrSimulated }
+  // SIMULATED CR-02: DuitNow QR payment method placeholder.
+  // No live payment gateway or settlement is implemented.
+
+  // SIMULATED CR-04: Duplicate Payment Submission Prevention.
+  // The duplicate submission prevention simulation is documented
+  // in the relevant code section below.
 
   Future<void> _createOrder() async {
     final user = FirebaseAuth.instance.currentUser;
@@ -43,7 +47,7 @@ class _PaymentPageState extends State<PaymentPage> {
 
     await FirebaseDatabase.instance.ref('orders').push().set({
       'vendorId': vendorKey,
-      'vendorName': vendorName, 
+      'vendorName': vendorName,
       'customerId': user.uid,
       'paymentMethod': selectedMethod,
       'status': 'Pending',
@@ -115,7 +119,11 @@ class _PaymentPageState extends State<PaymentPage> {
         elevation: 0,
         title: const Text(
           "Payment",
-          style: TextStyle(color: Colors.brown, fontWeight: FontWeight.bold, fontSize: 21),
+          style: TextStyle(
+            color: Colors.brown,
+            fontWeight: FontWeight.bold,
+            fontSize: 21,
+          ),
         ),
         centerTitle: true,
         iconTheme: const IconThemeData(color: Colors.brown),
@@ -177,14 +185,8 @@ class _PaymentPageState extends State<PaymentPage> {
               method: 'Credit / Debit Card',
               icon: Icons.credit_card,
             ),
-            _paymentOption(
-              method: 'E-Wallet',
-              icon: Icons.wallet,
-            ),
-            _paymentOption(
-              method: 'Cash',
-              icon: Icons.money,
-            ),
+            _paymentOption(method: 'E-Wallet', icon: Icons.wallet),
+            _paymentOption(method: 'Cash', icon: Icons.money),
 
             const Spacer(),
 
@@ -211,6 +213,61 @@ class _PaymentPageState extends State<PaymentPage> {
                             builder: (_) => OrderSuccessPage(
                               total: paidTotal,
                               cartItems: cartItems,
+
+                              /*
+                              
+            SIMULATED CR-04: Duplicate Payment Submission Prevention
+    onPressed: selectedMethod.isEmpty || isSubmitting
+    ? null
+    : () async {
+        if (FirebaseAuth.instance.currentUser == null ||
+            CartModel.items.isEmpty) {
+          return;
+        }
+
+        setState(() {
+          isSubmitting = true;
+        });
+
+        final paidTotal = CartModel.totalPrice;
+        final cartItems = List<CartItem>.from(CartModel.items);
+
+        try {
+          await _createOrder();
+
+          if (!mounted) return;
+
+          CartModel.clear();
+
+          Navigator.pushReplacement(
+            context,
+            MaterialPageRoute(
+              builder: (_) => OrderSuccessPage(
+                total: paidTotal,
+                cartItems: cartItems,
+              ),
+            ),
+          );
+        } catch (e) {
+          if (!mounted) return;
+
+          setState(() {
+            isSubmitting = false;
+          });
+
+          ScaffoldMessenger.of(context).showSnackBar(
+            const SnackBar(
+              content: Text(
+                'Order submission failed. Please try again.',
+              ),
+            ),
+          );
+        }
+      },
+                              
+                              
+                              
+                              */
                             ),
                           ),
                         );
@@ -227,6 +284,24 @@ class _PaymentPageState extends State<PaymentPage> {
                     fontSize: 16,
                     fontWeight: FontWeight.bold,
                     color: Colors.white,
+
+                    /*
+                    SIMULATED CR-04: Duplicate Payment Submission Prevention
+
+    child: isSubmitting
+    ? const CircularProgressIndicator(
+        color: Colors.white,
+      )
+    : const Text(
+        'Confirm Payment',
+        style: TextStyle(
+          fontSize: 16,
+          fontWeight: FontWeight.bold,
+          color: Colors.white,
+        ),
+      ),
+                    
+                    */
                   ),
                 ),
               ),
